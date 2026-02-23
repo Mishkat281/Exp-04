@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+  <head>
+    <title>WhatsApp Invitation Generator</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #ece5dd;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #075e54;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 20px;
+      }
+
+      .form-box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+      }
+
+      input {
+        display: block;
+        margin: 10px 0;
+        padding: 10px;
+        width: 250px;
+        border-radius: 20px;
+        border: 1px solid gray;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        border: none;
+        border-radius: 20px;
+        background: #25d366;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #128c7e;
+      }
+
+      .chat {
+        background: #dcf8c6;
+        padding: 15px;
+        border-radius: 10px;
+        width: 300px;
+        display: none;
+        position: relative;
+        box-shadow: 0 0 10px gray;
+      }
+
+      .chat::after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 15px;
+        border-width: 10px;
+        border-style: solid;
+        border-color: transparent #dcf8c6 transparent transparent;
+      }
+
+      .time {
+        font-size: 12px;
+        color: gray;
+        text-align: right;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>WhatsApp Invitation Preview</h1>
+
+    <div class="container">
+      <div class="form-box">
+        <input type="text" id="event" placeholder="Event Name" />
+
+        <input type="text" id="host" placeholder="Guest Name" />
+
+        <input type="date" id="date" />
+
+        <input type="text" id="place" placeholder="Location" />
+
+        <button id="generate">Send Invitation</button>
+
+        <button id="toggle">Toggle</button>
+
+        <button id="animate">Animate</button>
+      </div>
+
+      <div class="chat" id="card">
+        <p id="msg"></p>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+
+        $("#generate").click(function () {
+          var event = $("#event").val();
+          var host = $("#host").val();
+          var date = $("#date").val();
+          var place = $("#place").val();
+
+          $("#msg").html(
+            "\u{1F389} <b>" +
+              event +
+              "</b><br><br>" +
+              "\u{1F4E9} You are invited<br><br>" +
+              "\u{1F464} <b>" +
+              host +
+              "</b><br><br>" +
+              "\u{1F4C5} " +
+              date +
+              "<br><br>" +
+              "\u{1F4CD} " +
+              place +
+              "<br><br>" +
+              "\u{2728} See you there!",
+          );
+
+          $("#card").fadeIn();
+        });
+
+        $("#toggle").click(function () {
+          $("#card").fadeToggle();
+        });
+
+        $("#animate").click(function () {
+          $("#card")
+            .animate({ width: "340px" }, 300)
+
+            .animate({ width: "300px" }, 300)
+
+            .animate({ opacity: "0.5" }, 200)
+
+            .animate({ opacity: "1" }, 200);
+        });
+      });
+    </script>
+  </body>
+</html>
